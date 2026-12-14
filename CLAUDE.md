@@ -6,6 +6,8 @@ REST API for a personal list of books, movies, series and games. Express 5, Pris
 
 - `PRD.md`: product scope, users, business rules and open questions. Read it before you change how media items, auth or validation behave, and when a request touches an open question.
 - `ROADMAP.md`: planned tasks in priority order. Read it when you pick the next task or plan new work.
+- `docs/openapi.yaml`: OpenAPI description of the API. Update it in the same change whenever an endpoint changes.
+- `specs/`: one spec per feature. Read the feature's spec before you plan, build or review that feature.
 
 ## Reuse first
 
