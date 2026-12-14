@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>mediateka-api docs</title>
+    <!-- Absolute paths: the page is served at both /docs and /docs/. -->
+    <link rel="stylesheet" href="/docs/swagger-ui.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/docs/favicon-32x32.png"
+      sizes="32x32"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/docs/favicon-16x16.png"
+      sizes="16x16"
+    />
+  </head>
+  <body>
+    <div id="swagger-ui"></div>
+    <script src="/docs/swagger-ui-bundle.js"></script>
+    <script>
+      window.addEventListener("load", () => {
+        window.ui = SwaggerUIBundle({
+          url: "/docs/openapi.yaml",
+          dom_id: "#swagger-ui",
+          deepLinking: true,
+          // The default validator badge calls an external server.
+          validatorUrl: null,
+          // Log in with POST /auth/login: the browser keeps the cookie.
+          // Hide the token fields that Swagger UI shows for security schemes.
+          plugins: [
+            () => ({
+              wrapComponents: {
+                authorizeBtn: () => () => null,
+                authorizeOperationBtn: () => () => null,
+              },
+            }),
+          ],
+        });
+      });
+    </script>
+  </body>
+</html>
