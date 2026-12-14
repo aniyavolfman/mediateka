@@ -1,6 +1,6 @@
 # Spec: API documentation
 
-Status: in progress. Task source: `ROADMAP.md`.
+Status: done. Task source: `ROADMAP.md`.
 
 ## Goal
 
@@ -48,6 +48,7 @@ A person who uses the API can open one page on the running server, read every en
   - 409 on `POST /auth/register`: the email is already taken.
 - The 500 response (`Internal server error`) is described once for the whole API.
 - The 404 for an unknown route (`Route not found`) is described once for the whole API.
+- The 400 for a malformed JSON body (message under `errors.body`) is described once for the whole API, because any request with a body can get it.
 
 ### Examples
 
