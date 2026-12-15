@@ -1,6 +1,6 @@
 # Spec: Sort the media list by rating
 
-Status: in progress. Task source: `ROADMAP.md`.
+Status: done. Task source: `ROADMAP.md`.
 
 ## Goal
 
@@ -46,6 +46,7 @@ A user can ask `GET /media` for their list ordered by rating, highest first or l
   - "Features" lists sorting the media list by rating;
   - open question 7 notes that the owner decided on sorting by rating; the rest of question 7 stays open.
 - `docs/openapi.yaml` describes `sort` and `order`, their values, the default `desc`, and the 400 cases.
+- On the Swagger UI page, "Try it out" for `GET /media` with untouched fields sends no `order` and gets 200. The default `desc` is stated in the `order` description, not as a schema default, because Swagger UI sends a schema default with every request.
 
 ## Edge cases
 

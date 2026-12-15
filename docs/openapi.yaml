@@ -168,6 +168,8 @@ paths:
       summary: List media items
       description: |
         Returns one page of the current user's items, newest first. Unknown query parameters are ignored.
+
+        With `sort=rating`, items are ordered by rating in the `order` direction. Items with no rating come after all rated items, in both directions. Items with the same rating, and the items with no rating, are ordered newest first.
       security:
         - session: []
       parameters:
@@ -193,6 +195,19 @@ paths:
             minimum: 1
             maximum: 100
             default: 20
+        - name: sort
+          in: query
+          description: Sort field. `rating` orders the items by rating.
+          schema:
+            type: string
+            enum: [rating]
+        - name: order
+          in: query
+          description: |
+            Sort direction: `desc` from 5 to 1, `asc` from 1 to 5. Default with `sort`: `desc`. Only with `sort`; without `sort` it gives 400.
+          schema:
+            type: string
+            enum: [desc, asc]
       responses:
         "200":
           description: One page of items.
@@ -228,11 +243,35 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ValidationError"
-              example:
-                message: "perPage: Too big: expected number to be <=100"
-                errors:
-                  perPage:
-                    - "Too big: expected number to be <=100"
+              examples:
+                perPage:
+                  summary: perPage above 100
+                  value:
+                    message: "perPage: Too big: expected number to be <=100"
+                    errors:
+                      perPage:
+                        - "Too big: expected number to be <=100"
+                sort:
+                  summary: Invalid sort value
+                  value:
+                    message: 'sort: Invalid input: expected "rating"'
+                    errors:
+                      sort:
+                        - 'Invalid input: expected "rating"'
+                order:
+                  summary: Invalid order value
+                  value:
+                    message: 'order: Invalid option: expected one of "desc"|"asc"'
+                    errors:
+                      order:
+                        - 'Invalid option: expected one of "desc"|"asc"'
+                orderWithoutSort:
+                  summary: order without sort
+                  value:
+                    message: "order: order needs sort=rating"
+                    errors:
+                      order:
+                        - order needs sort=rating
         "401":
           $ref: "#/components/responses/Unauthorized"
     post:
