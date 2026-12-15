@@ -1,6 +1,6 @@
 # Spec: Filter the media list by type
 
-Status: in progress. Task source: `ROADMAP.md`.
+Status: done. Task source: `ROADMAP.md`.
 
 ## Goal
 
