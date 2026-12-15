@@ -15,6 +15,7 @@ Each user is one person who keeps their own list. There are no roles and no shar
 - Each item has a title, a type (book, movie, series, game), a status (planned, in progress, completed), a rating and a completion date.
 - The list is paginated, newest first, and can be filtered by status.
 - The list can be sorted by rating, highest or lowest first. Items with no rating come last.
+- The list can be filtered by type, one type per request. The type filter works together with the status filter and the rating sort.
 
 There are no other features.
 
@@ -36,7 +37,7 @@ The current code behaviour stays in place until the owner decides.
 4. Duplicate titles: are they allowed for one user? If not, is uniqueness per type? Today duplicates are allowed.
 5. Limits: is there a maximum number of items per user, a request rate limit or a login attempt limit? Today there are none.
 6. Clients: will a frontend or another client need CORS? Today there is no CORS setup.
-7. Future features: are type filter, search, sorting, password change or account deletion planned? Decided: sorting by rating (`specs/sort-by-rating.md`). The rest stays open.
+7. Future features: are type filter, search, sorting, password change or account deletion planned? Decided: sorting by rating (`specs/sort-by-rating.md`) and the type filter (`specs/filter-by-type.md`). The rest stays open.
 
 ## Business rules taken from code (not confirmed)
 

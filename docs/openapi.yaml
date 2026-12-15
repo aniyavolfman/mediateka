@@ -169,6 +169,8 @@ paths:
       description: |
         Returns one page of the current user's items, newest first. Unknown query parameters are ignored.
 
+        With `type`, the list holds only the items of that type. It combines with `status`: both filters apply. With `sort`, the filters pick the items and the sort orders them.
+
         With `sort=rating`, items are ordered by rating in the `order` direction. Items with no rating come after all rated items, in both directions. Items with the same rating, and the items with no rating, are ordered newest first.
       security:
         - session: []
@@ -178,6 +180,12 @@ paths:
           description: Only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: type
+          in: query
+          description: |
+            Only items of this type. One type per request; the value matches exactly, case included. An invalid, empty or repeated `type` gives 400.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: page
           in: query
           description: Page number, from 1.
@@ -251,6 +259,13 @@ paths:
                     errors:
                       perPage:
                         - "Too big: expected number to be <=100"
+                type:
+                  summary: Invalid type value
+                  value:
+                    message: 'type: Invalid option: expected one of "book"|"movie"|"series"|"game"'
+                    errors:
+                      type:
+                        - 'Invalid option: expected one of "book"|"movie"|"series"|"game"'
                 sort:
                   summary: Invalid sort value
                   value:
